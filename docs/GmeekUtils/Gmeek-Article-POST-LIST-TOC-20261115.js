@@ -5,7 +5,7 @@
  *      位置固定吸附在文章正文左侧，距离与宽度自适应
  * 20261115 版本号 2026年11月15日 发版的稳定版
  *
- * 2026年11月14日23:54:12
+ * 2026年11月15日00:18:04
  *
  * 引用地址 https://blog.caicai.asia/GmeekUtils/Gmeek-Article-POST-LIST-TOC-20261115.js
 **/
@@ -20,8 +20,8 @@
     // 面板与正文左侧的最小间距、最大/最小宽度
     var MIN_GAP = 16;
     var MIN_WIDTH = 140;
-    var MAX_WIDTH = 300;
-    var MAX_WIDTH_RATIO = 0.28; // 宽度最多占视口宽度的比例
+    var MAX_WIDTH = 220;        // 进一步限制最大宽度，防止挤占右侧空间
+    var MAX_WIDTH_RATIO = 0.22; // 视口最大占比
     var TOP_OFFSET = 130;       // 顶部固定偏移
 
     function loadResource(type, attributes) {
@@ -85,13 +85,13 @@
             top: ${TOP_OFFSET}px;
             /* left 与 width 由 JS 动态计算 */
             left: 0;
-            width: 260px;
+            width: 220px;
 
-            max-height: 60vh;
+            max-height: 65vh; /* 稍微降低高度，避免延伸到右下角 */
             display: flex;
             flex-direction: column;
             border-radius: 14px;
-            z-index: 100;
+            z-index: 50; /* 大幅降低 z-index，防止盖住右侧或底部的其他悬浮组件 */
             overflow: hidden;
             scrollbar-width: thin;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -310,7 +310,6 @@
             .then(data => {
                 var articles = [];
                 Object.keys(data).forEach(function (key) {
-                    // 跳过非文章字段（如 labelColorDict）
                     if (key === 'labelColorDict') return;
                     var post = data[key];
                     if (!post || typeof post !== 'object') return;
@@ -326,7 +325,6 @@
 
                 if (!articles.length) throw new Error('未找到文章');
 
-                // 按 createdDate 降序排列（新文章在前），同日按 key 排序
                 articles.sort(function (a, b) {
                     if (a.createdDate !== b.createdDate) {
                         return a.createdDate < b.createdDate ? 1 : -1;
