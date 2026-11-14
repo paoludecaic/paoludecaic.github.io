@@ -48,7 +48,7 @@
     var PLUGIN_URLS = [
 
         // 1. 左侧：基于 postList.json 的文章导航
-        LOAD_BASE_URL + 'Gmeek-Article-POST-LIST-TOC-20261115.js',
+        // LOAD_BASE_URL + 'Gmeek-Article-POST-LIST-TOC-20261115.js',
 
         // 2. 右侧：文章目录 TOC
         LOAD_BASE_URL + 'GmeekTOC-20261107.js',
